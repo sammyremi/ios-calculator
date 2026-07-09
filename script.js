@@ -33,7 +33,51 @@ function operate(operator, num1, num2){
     }
 }
 
-function updateFirstNumber(){
+// function updateFirstNumber(){
+//     let arr = []
     
+// }
+
+// function updateSecondNumber(){
+
+// }
+
+let firstNumber = ""
+let secondNumber = ""
+
+
+
+function clickedButton(){
+    let btns = document.querySelectorAll("button")
+
+    for (let btn of btns){
+
+        btn.onclick = () => updater(btn);
+
+    }
 }
 
+
+function updater(btn){
+    let display = document.querySelector(".display-screen")
+    
+    if (typeof(+btn.textContent) == "number"){
+        firstNumber += btn.textContent
+    }
+    
+    console.log(btn.textContent, display, firstNumber)
+    display.textContent = firstNumber
+
+}
+
+
+function clearAll(){
+    let display = document.querySelector(".display-screen")
+    firstNumber = ""
+    secondNumber = ""
+    display.textContent = 0
+}
+
+
+
+clickedButton()
