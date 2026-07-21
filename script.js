@@ -33,17 +33,10 @@ function operate(operator, num1, num2){
     }
 }
 
-// function updateFirstNumber(){
-//     let arr = []
-    
-// }
-
-// function updateSecondNumber(){
-
-// }
-
 let firstNumber = ""
 let secondNumber = ""
+let operator = ""
+
 
 
 
@@ -57,17 +50,49 @@ function clickedButton(){
     }
 }
 
+function resultGetter(){
+    let display = document.querySelector(".display-screen")
+    result = operate(operator, parseInt(firstNumber), parseInt(secondNumber))
+    firstNumber = result
+    secondNumber = ""
+    display.textContent = result
+
+}
+
 
 function updater(btn){
     let display = document.querySelector(".display-screen")
-    
-    if (typeof(+btn.textContent) == "number"){
-        firstNumber += btn.textContent
+    let symbols = ["*", "/", "%", "-", "+"]
+    let equate = "="
+    let alloweed = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "."]
+
+    if (btn.textContent === "=" && firstNumber != "" && secondNumber != ""){
+        resultGetter()
+    }
+
+
+    if (btn.textContent.toLowerCase() === "ac"){
+        clearAll()
+    }
+
+    if (alloweed.includes(btn.textContent) || symbols.includes(btn.textContent)){
+
+        if (operator && firstNumber != "" && secondNumber != ""){
+            resultGetter()
+        }
+        
+        if (operator && alloweed.includes(btn.textContent)){
+            secondNumber += btn.textContent 
+            display.textContent = secondNumber
+        }else if (symbols.includes(btn.textContent)){
+            operator = btn.textContent
+        }else {
+            firstNumber += btn.textContent
+            display.textContent = firstNumber
+        }
     }
     
-    console.log(btn.textContent, display, firstNumber)
-    display.textContent = firstNumber
-
+    console.log(btn.textContent, display, firstNumber, secondNumber)
 }
 
 
@@ -75,6 +100,7 @@ function clearAll(){
     let display = document.querySelector(".display-screen")
     firstNumber = ""
     secondNumber = ""
+    operator = ""
     display.textContent = 0
 }
 
