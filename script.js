@@ -77,16 +77,16 @@ function updater(btn){
 
     if (alloweed.includes(btn.textContent) || symbols.includes(btn.textContent)){
 
-        if (operator && firstNumber != "" && secondNumber != ""){
-            resultGetter()
-        }
+
         
         if (operator && alloweed.includes(btn.textContent)){
             secondNumber += btn.textContent 
             display.textContent = secondNumber
-        }else if (symbols.includes(btn.textContent)){
+        }else if (operator && firstNumber != "" && secondNumber != ""){
+            resultGetter()
+        } else if (symbols.includes(btn.textContent)){
             operator = btn.textContent
-        }else {
+        } else {
             firstNumber += btn.textContent
             display.textContent = firstNumber
         }
